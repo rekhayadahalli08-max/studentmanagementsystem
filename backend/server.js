@@ -18,7 +18,7 @@ app.get('/test-db', async (req, res) => {
         });
 
     } catch (error) {
-        console.error(error.message);
+        console.error("DB error",error);
         res.status(500).json({
             message: 'Database connection failed'
 
