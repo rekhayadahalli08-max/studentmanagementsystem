@@ -32,9 +32,10 @@ app.get('/students', async (req, res) => {
         res.json(result.rows);
 
     } catch (error) {
-        console.error(error.message);
+        console.error("students fetch error",error);
         res.status(500).json({
-            error: 'Unable to retrieve students'
+            error: 'Unable to retrieve students',
+            details:error.message
         });
     }
     });
