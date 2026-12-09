@@ -1,0 +1,64 @@
+
+<h1>Student Management System</h1>
+
+<button onclick="showStudents()">Student Details</button>
+
+<div id="studentRecords" style="display:none;">
+
+    <h2>All Student Records</h2>
+
+    <table border="1" cellpadding="10">
+        
+
+    <tbody id="studentTableBody">
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Course</th>
+                
+            </tr>
+        </thead><!-- Student records will appear here -->
+    </tbody>
+</table>
+    
+    <script>
+async function showStudents() {
+    const response = await fetch(
+        'https://studentmanagementsystem-5tbb.onrender.com/students'
+    );
+
+    const students = await response.json();
+
+    const table = document.querySelector('table');
+
+    students.forEach(student => {
+        const row = table.insertRow();
+
+        row.innerHTML = `
+            <td>${student.id}</td>
+            <td>${student.name}</td>
+            <td>${student.age}</td>
+            <td>${student.gender}</td>
+            <td>${student.email}</td>
+            <td>${student.phone}</td>
+            <td>${student.course}</td>
+        `;
+    });
+}
+
+showStudents();
+</script>
+
+</div>
+
+<script>
+function showStudents() {
+    document.getElementById("studentRecords").style.display = "block";
+}
+</script>
+

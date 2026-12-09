@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Management System</title>
+<style>
+body {
+    font-family: Arial;
+    background-color: #eaf2f8;
+    margin: 0;
+    text-align: center;
+}
+header {
+    background-color: #173b70;
+    color: white;
+    padding: 25px;
+}
+.card {
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    width: 70%;
+    border-radius: 12px;
+    cursor:pointer;
+    transition: 0.3s;
+}
+.card:hover{
+    background-color:white;
+    transform:scale(1.02);
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Student Management System</h1>
+
+</header>
+<div class="card"
+     onclick="showStudentDetails()">
+    <h2>Student Details</h2>
+</div>
+
+<div class="card" onclick="showMarks()">
+    <h2>Marks Details</h2>
+</div>
+<div class="card" onclick="showAttendence()">
+    <h2>Attendence Details</h2>
+</div>
+
+
+
+<div class="card" onclick="showTopscorers()">
+    <h2>Performance Analysis</h2>
+</div>
+<script>
+function showStudentDetails() {
+    window.location.href = "student.html";
+}
+</script>
+<script>
+function showMarks() {
+    window.location.href = "marks.html";
+}
+</script>
+<script>
+function showAttendence() {
+    window.location.href = "attendence.html";
+}
+</script>
+<script>
+function showTopscorers() {
+    window.location.href = "topscorers.html";
+}
+</script>
+</body>
+</html><table border="1">
+

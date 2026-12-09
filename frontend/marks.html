@@ -1,0 +1,81 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks</title>
+</head>
+<body>
+
+<h1>Student Management System</h1>
+
+<button onclick="showMarks()">Student Marks</button>
+
+<div id="studentRecords" style="display:none;">
+
+    <h2>All Student Marks</h2>
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>DBMS</th>
+                <th>NET</th>
+                <th>CCN</th>
+                <th>Java</th>
+                <th>Python</th>
+                <th>Total</th>
+                <th>Obtained</th>
+                <th>ID</th>
+            </tr>
+        </thead>
+
+        <tbody id="MarksTableBody">
+        </tbody>
+
+    </table>
+</div>
+
+<script>
+async function showMarks() {
+
+    document.getElementById("studentRecords").style.display = "block";
+
+    try {
+
+        const response = await fetch(
+            'https://studentmanagementsystem-5tbb.onrender.com/marks'
+        );
+
+        const marks = await response.json();
+
+        const table = document.getElementById("MarksTableBody");
+
+        table.innerHTML = "";
+
+        marks.forEach(mark => {
+
+            const row = table.insertRow();
+
+            row.innerHTML = `
+                <td>${mark.dbms}</td>
+                <td>${mark.net}</td>
+                <td>${mark.ccn}</td>
+                <td>${mark.java}</td>
+                <td>${mark.python}</td>
+                <td>${mark.total}</td>
+                <td>${mark.obtained}</td>
+                <td>${mark.id}</td>
+            `;
+
+        });
+
+    } catch (error) {
+        console.log("Error:", error);
+        alert("Unable to load marks!");
+    }
+}
+</script>
+
+</body>
+</html>

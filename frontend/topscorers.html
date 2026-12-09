@@ -1,0 +1,68 @@
+<h2>Top Scorers</h2>
+
+<button onclick="showTopScorers()">
+    Maximum Marks
+</button>
+
+<div id="topScorers" style="display:none;">
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                
+                <th>Total</th>
+                <th>Obtained</th>
+                <th>ID</th>
+            </tr>
+        </thead>
+
+        <tbody id="topScorerBody"></tbody>
+    </table>
+
+</div>
+<script>
+<!-- ADD JAVASCRIPT HERE -->
+async function showTopScorers() {
+    try {
+        // Display the hidden table
+        document.getElementById("topScorers").style.display = "block";
+
+        // Fetch data from backend
+        const response = await fetch(
+            "https://studentmanagementsystem-5tbb.onrender.com/top-scorers"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch top scorers");
+        }
+
+        const data = await response.json();
+
+        console.log("Top scorers data:", data);
+
+        // IMPORTANT: Match your HTML tbody ID
+        const tbody = document.getElementById("topScorerBody");
+
+        tbody.innerHTML = "";
+
+        data.forEach(record => {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+               
+                <td>${record.total}</td>
+                <td>${record.obtained}</td>
+                <td>${record.id}</td>
+            `;
+
+            tbody.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error("Error:", error);
+    }
+}
+</script>
+
+</body>
+</html>
